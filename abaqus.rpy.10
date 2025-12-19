@@ -1,0 +1,235 @@
+# -*- coding: mbcs -*-
+#
+# Abaqus/CAE Release 2021 replay file
+# Internal Version: 2020_03_06-20.50.37 167380
+# Run by Roni Dey on Fri Oct 31 05:04:51 2025
+#
+
+# from driverUtils import executeOnCaeGraphicsStartup
+# executeOnCaeGraphicsStartup()
+#: Executing "onCaeGraphicsStartup()" in the site directory ...
+from abaqus import *
+from abaqusConstants import *
+session.Viewport(name='Viewport: 1', origin=(0.0, 0.0), width=239.785003662109, 
+    height=163.102233886719)
+session.viewports['Viewport: 1'].makeCurrent()
+session.viewports['Viewport: 1'].maximize()
+from caeModules import *
+from driverUtils import executeOnCaeStartup
+executeOnCaeStartup()
+openMdb('Single Angle_Stiff_103.27.cae')
+#: The model database "D:\Buckling Analysis_Single Angle\Single Angle_Stiff_103.27 - Copy (3)\Single Angle_Stiff_103.27.cae" has been opened.
+session.viewports['Viewport: 1'].setValues(displayedObject=None)
+session.viewports['Viewport: 1'].partDisplay.geometryOptions.setValues(
+    referenceRepresentation=ON)
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+a = mdb.models['Model-1'].rootAssembly
+session.viewports['Viewport: 1'].setValues(displayedObject=a)
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(
+    optimizationTasks=OFF, geometricRestrictions=OFF, stopConditions=OFF)
+del mdb.jobs['Linear_Buckling']
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].Part(name='Stiffener', 
+    objectToCopy=mdb.models['Model-1'].parts['Single Angle'], 
+    compressFeatureList=ON, scale=0.1)
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Stiffener']
+p.checkGeometry()
+#: Part 'Stiffener' contains valid geometry and topology.
+#: Part 'Stiffener' is a shell part(2 shell faces, 7 edges, 6 vertices).
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Stiffener']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+del mdb.models['Model-1'].parts['Stiffener']
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].Part(name='Stiffener', 
+    objectToCopy=mdb.models['Model-1'].parts['Single Angle'], 
+    compressFeatureList=ON)
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+del mdb.models['Model-1'].parts['Stiffener']
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Single Angle']
+p.regenerate()
+p = mdb.models['Model-1'].parts['Single Angle']
+p.regenerate()
+a = mdb.models['Model-1'].rootAssembly
+session.viewports['Viewport: 1'].setValues(displayedObject=a)
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Single Angle']
+f = p.faces
+p.Mirror(mirrorPlane=f[1], keepOriginal=ON)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=3896.67, 
+    farPlane=6690.51, width=1709.69, height=839.877, cameraPosition=(140.93, 
+    973.798, 6395.75), cameraUpVector=(0.192417, 0.83552, -0.514668), 
+    cameraTarget=(-44.2176, -47.2693, 1302.25))
+session.viewports['Viewport: 1'].view.setValues(nearPlane=3917.93, 
+    farPlane=6696.97, width=1719.02, height=844.46, cameraPosition=(-204.93, 
+    198.515, 6493.35), cameraUpVector=(0.290374, 0.882721, -0.369441), 
+    cameraTarget=(-50.4543, -61.2494, 1304.01))
+p = mdb.models['Model-1'].parts['Single Angle']
+del p.features['Mirror-1']
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4239.78, 
+    farPlane=6273.89, width=1860.24, height=913.83, cameraPosition=(3908.77, 
+    363.492, 4707.5), cameraUpVector=(-0.103087, 0.863727, -0.493304), 
+    cameraTarget=(35.1334, -57.817, 1266.85))
+session.viewports['Viewport: 1'].view.setValues(nearPlane=3937.46, 
+    farPlane=6622.16, width=1727.6, height=848.67, cameraPosition=(1841.12, 
+    122.181, 6145.18), cameraUpVector=(0.222628, 0.852941, -0.472153), 
+    cameraTarget=(12.0461, -60.5115, 1282.9))
+session.viewports['Viewport: 1'].view.setValues(nearPlane=3984.64, 
+    farPlane=6574.98, width=1364.99, height=670.541, viewOffsetX=-79.3963, 
+    viewOffsetY=-34.6294)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4551.67, 
+    farPlane=5780.39, width=1559.23, height=765.961, cameraPosition=(4850.54, 
+    154.903, 3006.1), cameraUpVector=(-0.257572, 0.897115, -0.358945), 
+    cameraTarget=(-8.24518, -43.5717, 1169.38), viewOffsetX=-90.6946, 
+    viewOffsetY=-39.5573)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4468.37, 
+    farPlane=5863.7, width=2218.82, height=1089.98, viewOffsetX=-49.1855, 
+    viewOffsetY=-24.1314)
+p = mdb.models['Model-1'].parts['Single Angle']
+s = p.features['Shell extrude-1'].sketch
+mdb.models['Model-1'].ConstrainedSketch(name='__edit__', objectToCopy=s)
+s1 = mdb.models['Model-1'].sketches['__edit__']
+g, v, d, c = s1.geometry, s1.vertices, s1.dimensions, s1.constraints
+s1.setPrimaryObject(option=SUPERIMPOSE)
+p.projectReferencesOntoSketch(sketch=s1, 
+    upToFeature=p.features['Shell extrude-1'], filter=COPLANAR_EDGES)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=2432.38, 
+    farPlane=4863.05, width=221.343, height=108.734, cameraPosition=(19.4647, 
+    12.8615, 4839.21), cameraTarget=(19.4647, 12.8615, 0))
+s1.unsetPrimaryObject()
+del mdb.models['Model-1'].sketches['__edit__']
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4249.23, 
+    farPlane=6060.26, width=2110, height=1036.53, cameraPosition=(4109.94, 
+    1708.7, 3826.15), cameraUpVector=(-0.411551, 0.752328, -0.51442), 
+    cameraTarget=(4.18459, -51.6074, 1168.19), viewOffsetX=-46.7733, 
+    viewOffsetY=-22.948)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=3977.15, 
+    farPlane=6345.56, width=1974.9, height=970.162, cameraPosition=(2334.82, 
+    2411.44, 5131.19), cameraUpVector=(-0.411108, 0.672518, -0.615394), 
+    cameraTarget=(30.5189, -44.234, 1171.32), viewOffsetX=-43.7784, 
+    viewOffsetY=-21.4787)
+s = mdb.models['Model-1'].ConstrainedSketch(name='__profile__', 
+    sheetSize=500.0)
+g, v, d, c = s.geometry, s.vertices, s.dimensions, s.constraints
+s.setPrimaryObject(option=STANDALONE)
+s.Line(point1=(0.0, 76.0), point2=(0.0, 0.0))
+s.VerticalConstraint(entity=g[2], addUndoState=False)
+s.Line(point1=(0.0, 0.0), point2=(76.0, 0.0))
+s.HorizontalConstraint(entity=g[3], addUndoState=False)
+s.PerpendicularConstraint(entity1=g[2], entity2=g[3], addUndoState=False)
+p = mdb.models['Model-1'].Part(name='Stiffener', dimensionality=THREE_D, 
+    type=DEFORMABLE_BODY)
+p = mdb.models['Model-1'].parts['Stiffener']
+p.BaseShellExtrude(sketch=s, depth=238.3)
+s.unsetPrimaryObject()
+p = mdb.models['Model-1'].parts['Stiffener']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+del mdb.models['Model-1'].sketches['__profile__']
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Stiffener']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+session.viewports['Viewport: 1'].partDisplay.setValues(sectionAssignments=ON, 
+    engineeringFeatures=ON)
+session.viewports['Viewport: 1'].partDisplay.geometryOptions.setValues(
+    referenceRepresentation=OFF)
+mdb.models['Model-1'].HomogeneousShellSection(name='Stiffener', 
+    preIntegrate=OFF, material='steel', thicknessType=UNIFORM, thickness=10.0, 
+    thicknessField='', nodalThicknessField='', idealization=NO_IDEALIZATION, 
+    poissonDefinition=DEFAULT, thicknessModulus=None, temperature=GRADIENT, 
+    useDensity=OFF, integrationRule=SIMPSON, numIntPts=5)
+mdb.models['Model-1'].sections.changeKey(fromName='steel', toName='Main Angle')
+p = mdb.models['Model-1'].parts['Stiffener']
+f = p.faces
+faces = f.getSequenceFromMask(mask=('[#3 ]', ), )
+region = p.Set(faces=faces, name='Set-1')
+p = mdb.models['Model-1'].parts['Stiffener']
+p.SectionAssignment(region=region, sectionName='Stiffener', offset=0.0, 
+    offsetType=BOTTOM_SURFACE, offsetField='', 
+    thicknessAssignment=FROM_SECTION)
+a = mdb.models['Model-1'].rootAssembly
+a.regenerate()
+a = mdb.models['Model-1'].rootAssembly
+session.viewports['Viewport: 1'].setValues(displayedObject=a)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4226.7, 
+    farPlane=6169.57, width=1972.87, height=969.159, viewOffsetX=68.1744, 
+    viewOffsetY=30.8254)
+a = mdb.models['Model-1'].rootAssembly
+p = mdb.models['Model-1'].parts['Stiffener']
+a.Instance(name='Stiffener-1', part=p, dependent=OFF)
+a = mdb.models['Model-1'].rootAssembly
+p = mdb.models['Model-1'].parts['Stiffener']
+a.Instance(name='Stiffener-2', part=p, dependent=OFF)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4237.48, 
+    farPlane=6206.59, width=1904.58, height=935.616, cameraUpVector=(-0.774424, 
+    0.534913, -0.337839), cameraTarget=(-20.2431, -28.7805, 1293.86))
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4243.56, 
+    farPlane=6200.51, width=1907.31, height=936.958, cameraPosition=(2985.81, 
+    2977.27, 4299.92), cameraUpVector=(-0.874887, 0.457239, -0.159702), 
+    cameraTarget=(-20.2431, -28.7805, 1293.86))
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4243.24, 
+    farPlane=6200.83, width=1907.17, height=936.888, cameraUpVector=(-0.681054, 
+    0.567016, -0.463312), cameraTarget=(-20.2431, -28.7805, 1293.86))
+a = mdb.models['Model-1'].rootAssembly
+a.rotate(instanceList=('Stiffener-2', ), axisPoint=(76.0, 0.0, 0.0), 
+    axisDirection=(0.0, 0.0, 10.0), angle=90.0)
+#: The instance Stiffener-2 was rotated by 90. degrees about the axis defined by the point 76., 0., 0. and the vector 0., 0., 10.
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4243.26, 
+    farPlane=6200.81, width=1907.18, height=936.892, cameraPosition=(2985.81, 
+    2977.27, 4299.92), cameraUpVector=(-0.78476, 0.529523, -0.322113), 
+    cameraTarget=(-20.2431, -28.7805, 1293.86))
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4243.26, 
+    width=1907.18, height=936.892, cameraPosition=(2985.81, 2977.27, 4299.92), 
+    cameraUpVector=(-0.776512, 0.53386, -0.334697), cameraTarget=(-20.2431, 
+    -28.7805, 1293.86))
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4312.36, 
+    farPlane=6057.04, width=867.101, height=425.958, viewOffsetX=471.34, 
+    viewOffsetY=68.193)
+a = mdb.models['Model-1'].rootAssembly
+a.rotate(instanceList=('Stiffener-2', ), axisPoint=(76.0, 0.0, 0.0), 
+    axisDirection=(0.0, 0.0, 10.0), angle=-180.0)
+#: The instance Stiffener-2 was rotated by -180. degrees about the axis defined by the point 76., 0., 0. and the vector 0., 0., 10.
+a = mdb.models['Model-1'].rootAssembly
+a.rotate(instanceList=('Stiffener-2', ), axisPoint=(76.0, 76.0, 238.3), 
+    axisDirection=(0.0, 0.0, -10.0), angle=90.0)
+#: The instance Stiffener-2 was rotated by 90. degrees about the axis defined by the point 76., 76., 238.3 and the vector 0., 0., -10.
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4216.86, 
+    farPlane=6196.42, width=2016.3, height=990.494, viewOffsetX=82.0366, 
+    viewOffsetY=40.0295)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4570.12, 
+    farPlane=5827.65, width=2185.21, height=1073.47, cameraPosition=(3883.62, 
+    3147.38, 2749.89), cameraUpVector=(-0.822266, 0.540836, -0.177128), 
+    cameraTarget=(5.44577, -12.5739, 1306.46), viewOffsetX=88.9089, 
+    viewOffsetY=43.3829)
+a = mdb.models['Model-1'].rootAssembly
+a.translate(instanceList=('Stiffener-2', ), vector=(-22.662, -22.662, 1072.35))
+#: The instance Stiffener-2 was translated by -22.662, -22.662, 1.07235E+03 with respect to the assembly coordinate system
+a = mdb.models['Model-1'].rootAssembly
+del a.features['Stiffener-1']
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4622.75, 
+    farPlane=5805.64, width=1725.75, height=847.764, viewOffsetX=71.4143, 
+    viewOffsetY=34.8141)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4052.7, 
+    farPlane=6411.88, width=1512.94, height=743.223, cameraPosition=(2765.29, 
+    1359.77, 5436.59), cameraUpVector=(-0.44643, 0.807925, -0.384652), 
+    cameraTarget=(-50.7465, -25.9987, 1282.24), viewOffsetX=62.6079, 
+    viewOffsetY=30.521)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4121.8, 
+    farPlane=6342.78, width=1061.53, height=521.47, viewOffsetX=74.563, 
+    viewOffsetY=20.2557)
+session.viewports['Viewport: 1'].partDisplay.setValues(sectionAssignments=OFF, 
+    engineeringFeatures=OFF)
+session.viewports['Viewport: 1'].partDisplay.geometryOptions.setValues(
+    referenceRepresentation=ON)
+p = mdb.models['Model-1'].parts['Stiffener']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p=mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)

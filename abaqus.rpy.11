@@ -1,0 +1,157 @@
+# -*- coding: mbcs -*-
+#
+# Abaqus/CAE Release 2021 replay file
+# Internal Version: 2020_03_06-20.50.37 167380
+# Run by Roni Dey on Fri Oct 31 21:07:37 2025
+#
+
+# from driverUtils import executeOnCaeGraphicsStartup
+# executeOnCaeGraphicsStartup()
+#: Executing "onCaeGraphicsStartup()" in the site directory ...
+from abaqus import *
+from abaqusConstants import *
+session.Viewport(name='Viewport: 1', origin=(0.0, 0.0), width=239.785003662109, 
+    height=163.102233886719)
+session.viewports['Viewport: 1'].makeCurrent()
+session.viewports['Viewport: 1'].maximize()
+from caeModules import *
+from driverUtils import executeOnCaeStartup
+executeOnCaeStartup()
+openMdb('Single Angle_Stiff_103.27.cae')
+#: The model database "D:\Buckling Analysis_Single Angle\Single Angle_Stiff_103.27 - Copy (3)\Single Angle_Stiff_103.27.cae" has been opened.
+session.viewports['Viewport: 1'].setValues(displayedObject=None)
+session.viewports['Viewport: 1'].partDisplay.geometryOptions.setValues(
+    referenceRepresentation=ON)
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+#--- Recover file: 'Single Angle_Stiff_103.27.rec' ---
+# -*- coding: mbcs -*- 
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+del mdb.jobs['Linear_Buckling']
+mdb.models['Model-1'].Part(compressFeatureList=ON, name='Stiffener', 
+    objectToCopy=mdb.models['Model-1'].parts['Single Angle'], scale=0.1)
+mdb.models['Model-1'].parts['Stiffener'].checkGeometry()
+#: Part 'Stiffener' contains valid geometry and topology.
+#: Part 'Stiffener' is a shell part(2 shell faces, 7 edges, 6 vertices).
+del mdb.models['Model-1'].parts['Stiffener']
+mdb.models['Model-1'].Part(compressFeatureList=ON, name='Stiffener', 
+    objectToCopy=mdb.models['Model-1'].parts['Single Angle'])
+del mdb.models['Model-1'].parts['Stiffener']
+mdb.models['Model-1'].parts['Single Angle'].regenerate()
+mdb.models['Model-1'].parts['Single Angle'].regenerate()
+mdb.models['Model-1'].parts['Single Angle'].Mirror(keepOriginal=ON, 
+    mirrorPlane=mdb.models['Model-1'].parts['Single Angle'].faces[1])
+del mdb.models['Model-1'].parts['Single Angle'].features['Mirror-1']
+mdb.models['Model-1'].ConstrainedSketch(name='__edit__', 
+    objectToCopy=mdb.models['Model-1'].parts['Single Angle'].features['Shell extrude-1'].sketch)
+mdb.models['Model-1'].parts['Single Angle'].projectReferencesOntoSketch(
+    filter=COPLANAR_EDGES, sketch=mdb.models['Model-1'].sketches['__edit__'], 
+    upToFeature=mdb.models['Model-1'].parts['Single Angle'].features['Shell extrude-1'])
+del mdb.models['Model-1'].sketches['__edit__']
+mdb.models['Model-1'].ConstrainedSketch(name='__profile__', sheetSize=500.0)
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(0.0, 76.0), point2=(
+    0.0, 0.0))
+mdb.models['Model-1'].sketches['__profile__'].VerticalConstraint(
+    addUndoState=False, 
+    entity=mdb.models['Model-1'].sketches['__profile__'].geometry[2])
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(0.0, 0.0), point2=(
+    76.0, 0.0))
+mdb.models['Model-1'].sketches['__profile__'].HorizontalConstraint(
+    addUndoState=False, 
+    entity=mdb.models['Model-1'].sketches['__profile__'].geometry[3])
+mdb.models['Model-1'].sketches['__profile__'].PerpendicularConstraint(
+    addUndoState=False, 
+    entity1=mdb.models['Model-1'].sketches['__profile__'].geometry[2], 
+    entity2=mdb.models['Model-1'].sketches['__profile__'].geometry[3])
+mdb.models['Model-1'].Part(dimensionality=THREE_D, name='Stiffener', 
+    type=DEFORMABLE_BODY)
+mdb.models['Model-1'].parts['Stiffener'].BaseShellExtrude(depth=238.3, 
+    sketch=mdb.models['Model-1'].sketches['__profile__'])
+del mdb.models['Model-1'].sketches['__profile__']
+mdb.models['Model-1'].HomogeneousShellSection(idealization=NO_IDEALIZATION, 
+    integrationRule=SIMPSON, material='steel', name='Stiffener', 
+    nodalThicknessField='', numIntPts=5, poissonDefinition=DEFAULT, 
+    preIntegrate=OFF, temperature=GRADIENT, thickness=10.0, thicknessField='', 
+    thicknessModulus=None, thicknessType=UNIFORM, useDensity=OFF)
+mdb.models['Model-1'].sections.changeKey(fromName='steel', toName='Main Angle')
+mdb.models['Model-1'].parts['Stiffener'].Set(
+    faces=mdb.models['Model-1'].parts['Stiffener'].faces.getSequenceFromMask((
+    '[#3 ]', ), ), name='Set-1')
+mdb.models['Model-1'].parts['Stiffener'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=BOTTOM_SURFACE, 
+    region=mdb.models['Model-1'].parts['Stiffener'].sets['Set-1'], 
+    sectionName='Stiffener', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].rootAssembly.regenerate()
+mdb.models['Model-1'].rootAssembly.Instance(dependent=OFF, name='Stiffener-1', 
+    part=mdb.models['Model-1'].parts['Stiffener'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=OFF, name='Stiffener-2', 
+    part=mdb.models['Model-1'].parts['Stiffener'])
+mdb.models['Model-1'].rootAssembly.rotate(angle=90.0, axisDirection=(0.0, 0.0, 
+    10.0), axisPoint=(76.0, 0.0, 0.0), instanceList=('Stiffener-2', ))
+mdb.models['Model-1'].rootAssembly.rotate(angle=-180.0, axisDirection=(0.0, 
+    0.0, 10.0), axisPoint=(76.0, 0.0, 0.0), instanceList=('Stiffener-2', ))
+mdb.models['Model-1'].rootAssembly.rotate(angle=90.0, axisDirection=(0.0, 0.0, 
+    -10.0), axisPoint=(76.0, 76.0, 238.3), instanceList=('Stiffener-2', ))
+mdb.models['Model-1'].rootAssembly.translate(instanceList=('Stiffener-2', ), 
+    vector=(-22.662, -22.662, 1072.35))
+del mdb.models['Model-1'].rootAssembly.features['Stiffener-1']
+#--- End of Recover file ------
+mdb.save()
+#: The model database has been saved to "D:\Buckling Analysis_Single Angle\Single Angle_Stiff_103.27 - Copy (3)\Single Angle_Stiff_103.27.cae".
+mdb.save()
+#: The model database has been saved to "D:\Buckling Analysis_Single Angle\Single Angle_Stiff_103.27 - Copy (3)\Single Angle_Stiff_103.27.cae".
+session.viewports['Viewport: 1'].partDisplay.setValues(sectionAssignments=ON, 
+    engineeringFeatures=ON)
+session.viewports['Viewport: 1'].partDisplay.geometryOptions.setValues(
+    referenceRepresentation=OFF)
+p = mdb.models['Model-1'].parts['Stiffener']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Single Angle']
+f = p.faces
+faces = f.getSequenceFromMask(mask=('[#1 ]', ), )
+region = p.Set(faces=faces, name='Set-2')
+p = mdb.models['Model-1'].parts['Single Angle']
+p.SectionAssignment(region=region, sectionName='Main Angle', offset=0.0, 
+    offsetType=BOTTOM_SURFACE, offsetField='', 
+    thicknessAssignment=FROM_SECTION)
+session.viewports['Viewport: 1'].view.setValues(nearPlane=4253.55, 
+    farPlane=6142.71, width=1754.3, height=861.79, viewOffsetX=-3.92741, 
+    viewOffsetY=-4.01743)
+del mdb.models['Model-1'].parts['Single Angle'].sectionAssignments[0]
+del mdb.models['Model-1'].parts['Single Angle'].sectionAssignments[0]
+p = mdb.models['Model-1'].parts['Single Angle']
+f = p.faces
+faces = f.getSequenceFromMask(mask=('[#3 ]', ), )
+region = p.Set(faces=faces, name='Set-3')
+p = mdb.models['Model-1'].parts['Single Angle']
+p.SectionAssignment(region=region, sectionName='Main Angle', offset=0.0, 
+    offsetType=BOTTOM_SURFACE, offsetField='', 
+    thicknessAssignment=FROM_SECTION)
+p = mdb.models['Model-1'].parts['Stiffener']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Stiffener']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+p = mdb.models['Model-1'].parts['Single Angle']
+session.viewports['Viewport: 1'].setValues(displayedObject=p)
+a = mdb.models['Model-1'].rootAssembly
+a.regenerate()
+a = mdb.models['Model-1'].rootAssembly
+session.viewports['Viewport: 1'].setValues(displayedObject=a)
+session.viewports['Viewport: 1'].assemblyDisplay.setValues(
+    optimizationTasks=OFF, geometricRestrictions=OFF, stopConditions=OFF)
